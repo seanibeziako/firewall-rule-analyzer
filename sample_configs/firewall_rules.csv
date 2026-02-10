@@ -1,0 +1,15 @@
+rule_number,chain,action,protocol,source,destination,source_port,destination_port,description,enabled
+1,INPUT,ACCEPT,tcp,10.1.0.0/24,192.168.1.10,any,22,SSH from management,true
+2,INPUT,ACCEPT,tcp,0.0.0.0/0,192.168.1.10,any,80,HTTP from anywhere,true
+3,INPUT,ACCEPT,tcp,0.0.0.0/0,192.168.1.10,any,443,HTTPS from anywhere,true
+4,INPUT,ACCEPT,tcp,0.0.0.0/0,192.168.1.10,any,23,Telnet - insecure,true
+5,INPUT,ACCEPT,tcp,0.0.0.0/0,192.168.1.10,any,3389,RDP from anywhere,true
+6,INPUT,ACCEPT,tcp,0.0.0.0/0,192.168.1.10,any,445,SMB from anywhere,true
+7,INPUT,ACCEPT,all,0.0.0.0/0,0.0.0.0/0,any,any,Allow all traffic,true
+8,INPUT,DROP,tcp,10.0.0.0/8,192.168.1.10,any,3306,Block MySQL - shadowed,true
+9,INPUT,ACCEPT,tcp,10.1.0.0/24,192.168.1.10,any,22,SSH duplicate,true
+10,INPUT,ACCEPT,tcp,10.0.0.0/4,192.168.1.10,any,21,FTP broad source,true
+11,INPUT,ACCEPT,tcp,0.0.0.0/0,192.168.1.10,any,8080,Alt HTTP,true
+12,INPUT,DROP,tcp,0.0.0.0/0,0.0.0.0/0,any,any,Partial deny,false
+13,FORWARD,ACCEPT,tcp,192.168.1.0/24,10.0.0.0/24,any,80,Forward HTTP,true
+14,FORWARD,ACCEPT,tcp,192.168.1.0/24,10.0.0.0/24,any,443,Forward HTTPS,true
